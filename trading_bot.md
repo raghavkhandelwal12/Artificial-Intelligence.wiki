@@ -1,174 +1,130 @@
-## Trading Bot MVP Documentation
+## Trading Bot MVP Documentation (FastAPI & Local Market Prediction)
 
 ### Overview
-The trading bot is designed to analyze market trends, execute trades, and optimize portfolios for NSE, BSE, and Forex markets. It uses Python libraries for data fetching, technical analysis, and trade execution. A database is integrated to store trade records, portfolio performance, and user data. This document outlines your 16-day learning and execution plan, with detailed daily tasks to help you build the MVP step-by-step.
+This trading bot will allow users to register, choose specific stocks, analyze historical data, predict future trends, and automatically execute trades. It runs locally, using FastAPI for the backend and libraries like `yfinance`, `pandas`, and `scikit-learn` for data analysis and prediction.
 
 ---
 
 ## Architecture
-The bot follows a modular architecture with the following components:
-
-- **User Management:** Handles user registration, login, and authentication.
-- **Data Fetcher:** Fetches real-time and historical data from NSE, BSE, and Forex APIs.
-- **Strategy Engine:** Implements trading strategies (e.g., Moving Average Crossover).
-- **Trade Executor:** Executes trades based on strategy signals.
-- **Portfolio Manager:** Manages risk and optimizes the portfolio.
-- **Database:** Stores trade records, user data, and portfolio performance.
-- **API Server:** Provides endpoints to interact with the bot (start/stop, fetch performance).
+- **User Management:** Registration, login, authentication (via email/phone) using FastAPI.
+- **Data Fetcher:** Retrieves historical stock data (3 years) using `yfinance`.
+- **Prediction Model:** Trains models on historical data to forecast future stock prices.
+- **Trade Executor:** Simulates or automatically executes trades based on predictions.
+- **API Server:** FastAPI handles user interactions and trade execution.
+- **Database:** Stores user data, stock preferences, and trade logs.
 
 ---
 
-## Workflow
-1. **User Authentication:** Login/registration with password hashing.
-2. **Fetch Market Data:** Retrieve real-time and historical data.
-3. **Preprocess Data:** Clean and normalize the data.
-4. **Generate Signals:** Use trading strategies to generate buy/sell signals.
-5. **Execute Trades:** Simulate trades and update portfolios.
-6. **Record Transactions:** Save trade details and portfolio status to the database.
-7. **API Interaction:** Allow users to start/stop the bot and check performance.
+## Day-Wise Task Breakdown
 
----
-
-## Folder Structure
-```
-trading_bot/
-├── data/                  # Store market data
-├── strategies/            # Trading strategies
-├── utils/                 # Helper functions (data fetching, logging, etc.)
-├── database/              # DB models, CRUD operations, connection setup
-├── api/                   # FastAPI server and endpoints
-├── config/                # Configurations and constants
-├── main.py                # Entry point
-├── requirements.txt       # List of dependencies
-└── README.md              # Documentation
-```
-
----
-
-## Day-Wise Plan (Detailed)
-
-### Day 1: Project Setup and Understanding Trading Basics
-- **Goal:** Set up the project structure and understand the stock market.
+### Day 1: Project Setup & Market Basics
+- **Goal:** Set up the project and understand stock market fundamentals.
 - **Tasks:**
-  - Install Python and libraries (`pandas`, `yfinance`, `sqlalchemy`, `fastapi`).
-  - Learn basic stock market concepts: stocks, indices, Forex, trading pairs.
-  - Set up a virtual environment and initialize the project folders.
-  - Create a `README.md` to document your learning.
-  - Test your setup with a simple Python script (`hello.py`).
+  - Install libraries: `fastapi`, `uvicorn`, `pandas`, `yfinance`, `sqlalchemy`, `scikit-learn`.
+  - Learn basics: stocks, indices, market cycles, and technical indicators.
+  - Initialize project folders (`app`, `database`, `models`, `services`).
 
----
-
-### Day 2: User Authentication and Database Design
-- **Goal:** Implement user registration and login.
+### Day 2: User Registration & Authentication
+- **Goal:** Enable user signup and login.
 - **Tasks:**
-  - Create a `Users` table with columns for ID, username, email, and password hash.
-  - Use SQLAlchemy to connect to a SQLite database.
-  - Implement password hashing using `bcrypt`.
-  - Create CLI functions for user registration and login.
-  - Test authentication by registering and logging in.
+  - Create a `User` model with SQLAlchemy.
+  - Implement FastAPI routes for registration and login.
+  - Add email/phone verification (local validation).
 
----
-
-### Day 3: Fetching Market Data
-- **Goal:** Retrieve live and historical data.
+### Day 3: Stock Data Retrieval
+- **Goal:** Fetch historical stock data.
 - **Tasks:**
-  - Learn to use the `yfinance` library.
-  - Fetch Nifty 50, Sensex, and USD/INR data.
-  - Save data to CSV files.
-  - Load data into Pandas DataFrames for manipulation.
+  - Use `yfinance` to pull 3 years of historical data.
+  - Create a `Stock` model to store user-selected stocks.
+  - Store fetched data in local CSVs and the database.
 
----
-
-### Day 4: Data Cleaning and Preprocessing
-- **Goal:** Prepare data for analysis.
+### Day 4: Data Cleaning & Preprocessing
+- **Goal:** Prepare stock data for analysis.
 - **Tasks:**
-  - Handle missing values (fill or drop).
-  - Normalize prices and calculate percentage changes.
-  - Split data into train/test sets.
-  - Create utility functions for preprocessing.
+  - Handle missing values and outliers.
+  - Calculate percentage changes and normalize data.
+  - Split data into training and test sets.
 
----
-
-### Day 5: Technical Indicators
-- **Goal:** Calculate key indicators for analysis.
+### Day 5: Technical Indicator Calculation
+- **Goal:** Add technical analysis features.
 - **Tasks:**
-  - Implement SMA, EMA, RSI, MACD.
-  - Visualize indicators using Matplotlib.
-  - Store calculated indicators in the database.
+  - Calculate indicators: SMA, EMA, RSI, MACD.
+  - Visualize indicators with Matplotlib.
+  - Store calculated values.
 
----
-
-### Day 6: Strategy Implementation
-- **Goal:** Build your first trading strategy.
+### Day 6: Simple Prediction Model (Linear Regression)
+- **Goal:** Train a basic predictive model.
 - **Tasks:**
-  - Implement a simple Moving Average Crossover strategy.
-  - Create a `Strategy` class with a `generate_signals` method.
-  - Test signal generation on historical data.
+  - Use linear regression to predict stock prices.
+  - Train the model and assess accuracy.
 
----
-
-### Day 7: Trade Execution Simulation
-- **Goal:** Simulate trades based on signals.
+### Day 7: Trade Execution (Simulated)
+- **Goal:** Simulate trades.
 - **Tasks:**
   - Create a `TradeExecutor` class.
-  - Simulate buy/sell trades and update the portfolio.
-  - Log trade details (symbol, quantity, price, timestamp).
+  - Simulate buy/sell trades based on predictions.
+  - Log trade details.
 
----
+### Day 8: FastAPI Endpoints for User Interaction
+- **Goal:** Add user-facing API routes.
+- **Tasks:**
+  - Create routes to select stocks and view analysis.
+  - Add endpoints to fetch user portfolios and trade logs.
 
-### Day 8: Portfolio Management
-- **Goal:** Track and optimize the portfolio.
+### Day 9: Portfolio Management
+- **Goal:** Track portfolio performance.
 - **Tasks:**
   - Create a `PortfolioManager` class.
-  - Implement risk management and position sizing.
-  - Calculate portfolio value and returns.
+  - Calculate returns and track profit/loss.
 
----
-
-### Day 9: Database Integration
-- **Goal:** Store and retrieve trading data.
+### Day 10: Model Improvement (Random Forest)
+- **Goal:** Enhance prediction accuracy.
 - **Tasks:**
-  - Design tables for trades, portfolios, and performance.
-  - Create CRUD functions for inserting and querying records.
+  - Implement a random forest regression model.
+  - Retrain with more features (like volume and volatility).
 
----
-
-### Day 10: API Development
-- **Goal:** Build an API to interact with the bot.
+### Day 11: Signal Generation
+- **Goal:** Use model outputs for trading signals.
 - **Tasks:**
-  - Use FastAPI to create REST endpoints.
-  - Implement routes to start/stop the bot and fetch portfolio performance.
+  - Convert model predictions into buy/sell signals.
+  - Test signal reliability.
 
----
+### Day 12: Trade Execution (Live)
+- **Goal:** Enable real trade execution (via API).
+- **Tasks:**
+  - Connect to a paper trading platform.
+  - Automate trade execution based on signals.
 
-### Day 11: Testing and Debugging
-- **Goal:** Ensure the bot works correctly.
+### Day 13: Real-Time Price Monitoring
+- **Goal:** Add live price tracking.
+- **Tasks:**
+  - Poll for live price updates.
+  - Trigger trades if live prices hit predicted levels.
+
+### Day 14: Testing & Debugging
+- **Goal:** Validate system functionality.
 - **Tasks:**
   - Write unit tests for each module.
-  - Test API endpoints with Postman.
+  - Test API routes with Postman.
+
+### Day 15: User Guide & Documentation
+- **Goal:** Create a detailed guide.
+- **Tasks:**
+  - Document each module and API endpoint.
+  - Write setup instructions and examples.
+
+### Day 16: Final Review & Optimization
+- **Goal:** Refine and complete the MVP.
+- **Tasks:**
+  - Optimize model and execution speed.
+  - Test end-to-end functionality.
 
 ---
 
-### Day 12-16: Deployment, Optimization, and Future Enhancements
-- **Deployment:** Deploy the API with `uvicorn`.
-- **Optimization:** Refactor code for performance.
-- **Enhancements:** Research AI-based strategies and alerts.
+## Future Enhancements
+- **Deep Learning Models:** Use LSTMs or transformers for complex patterns.
+- **Multiple Stock Support:** Track and trade multiple stocks simultaneously.
+- **Email/SMS Alerts:** Notify users about trade signals or market events.
 
----
-
-## Running the Bot (User Guide)
-1. **Install Dependencies:**
-```
-pip install -r requirements.txt
-```
-
-2. **Start the API:**
-```
-uvicorn main:app --reload
-```
-
-3. **Access the API:**
-Use tools like Postman to call endpoints for trade execution, portfolio management, and performance tracking.
-
-Would you like me to flesh out the API routes or start drafting the initial Python scripts? Let me know! 🚀
+What do you think? Let me know if you’d like me to tweak this further! 🚀
 
