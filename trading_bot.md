@@ -1,130 +1,135 @@
-## Trading Bot MVP Documentation (FastAPI & Local Market Prediction)
+## **Trading Bot Project Plan (Detailed Explanation)**
 
-### Overview
-This trading bot will allow users to register, choose specific stocks, analyze historical data, predict future trends, and automatically execute trades. It runs locally, using FastAPI for the backend and libraries like `yfinance`, `pandas`, and `scikit-learn` for data analysis and prediction.
-
----
-
-## Architecture
-- **User Management:** Registration, login, authentication (via email/phone) using FastAPI.
-- **Data Fetcher:** Retrieves historical stock data (3 years) using `yfinance`.
-- **Prediction Model:** Trains models on historical data to forecast future stock prices.
-- **Trade Executor:** Simulates or automatically executes trades based on predictions.
-- **API Server:** FastAPI handles user interactions and trade execution.
-- **Database:** Stores user data, stock preferences, and trade logs.
+### **MVP Features (Minimum Viable Product):**
+- **Basic Trade Recommendations:** Get buy/sell signals based on historical and real-time data.
+- **Real-Time Data Fetch & Execution:** Fetch live market data and execute trades automatically.
+- **Simple Profit/Loss Dashboard:** Track trades, profit/loss, and visualize performance.
+- **User Login & Authentication:** Secure access with registration and login functionality.
 
 ---
 
-## Day-Wise Task Breakdown
+## **Day 1: Project Setup & Environment Configuration**
+- **Install Libraries:**
+  - `pip install llama-index langchain fastapi yfinance scikit-learn matplotlib pandas numpy httpx`
+  - For API testing: `pip install httpx`
 
-### Day 1: Project Setup & Market Basics
-- **Goal:** Set up the project and understand stock market fundamentals.
-- **Tasks:**
-  - Install libraries: `fastapi`, `uvicorn`, `pandas`, `yfinance`, `sqlalchemy`, `scikit-learn`.
-  - Learn basics: stocks, indices, market cycles, and technical indicators.
-  - Initialize project folders (`app`, `database`, `models`, `services`).
+- **Learning Resource:** [[FastAPI Docs](https://fastapi.tiangolo.com/)](https://fastapi.tiangolo.com/)
 
-### Day 2: User Registration & Authentication
-- **Goal:** Enable user signup and login.
-- **Tasks:**
-  - Create a `User` model with SQLAlchemy.
-  - Implement FastAPI routes for registration and login.
-  - Add email/phone verification (local validation).
+- **Folder Structure:**
+  - `/trading-bot`
+    - `/data`
+    - `/models`
+    - `/api`
+    - `main.py`
+    - `requirements.txt`
 
-### Day 3: Stock Data Retrieval
-- **Goal:** Fetch historical stock data.
-- **Tasks:**
-  - Use `yfinance` to pull 3 years of historical data.
-  - Create a `Stock` model to store user-selected stocks.
-  - Store fetched data in local CSVs and the database.
+- **Key Functions:**
+  - `load_env()`: Load API keys
+  - `create_folder_structure()`: Organize project files
 
-### Day 4: Data Cleaning & Preprocessing
-- **Goal:** Prepare stock data for analysis.
-- **Tasks:**
-  - Handle missing values and outliers.
-  - Calculate percentage changes and normalize data.
-  - Split data into training and test sets.
+## **Day 2: Understanding LLaMA and LangChain**
+- **LLaMA Model:** Use `LLaMA-7B` (free on [[Hugging Face](https://huggingface.co/)](https://huggingface.co))
+- **LangChain components:**
+  - `LLMChain`, `PromptTemplate`, `VectorStores`
 
-### Day 5: Technical Indicator Calculation
-- **Goal:** Add technical analysis features.
-- **Tasks:**
-  - Calculate indicators: SMA, EMA, RSI, MACD.
-  - Visualize indicators with Matplotlib.
-  - Store calculated values.
+- **Learning Resource:** [[LangChain Docs](https://python.langchain.com/)](https://python.langchain.com/)
 
-### Day 6: Simple Prediction Model (Linear Regression)
-- **Goal:** Train a basic predictive model.
-- **Tasks:**
-  - Use linear regression to predict stock prices.
-  - Train the model and assess accuracy.
+- **Class to Create:** `ModelManager`
+  - Handles model loading, prompt generation, and embedding management
 
-### Day 7: Trade Execution (Simulated)
-- **Goal:** Simulate trades.
-- **Tasks:**
-  - Create a `TradeExecutor` class.
-  - Simulate buy/sell trades based on predictions.
-  - Log trade details.
+## **Day 3: Data Collection (Historical Stock Data)**
+- **Library:** `yfinance`
+- **Methods:** `download()`, `Ticker`, `history()`
+- **Class:** `StockDataCollector`
+  - Fetches historical and real-time stock data
 
-### Day 8: FastAPI Endpoints for User Interaction
-- **Goal:** Add user-facing API routes.
-- **Tasks:**
-  - Create routes to select stocks and view analysis.
-  - Add endpoints to fetch user portfolios and trade logs.
+- **Learning Resource:** [[Yahoo Finance API](https://pypi.org/project/yfinance/)](https://pypi.org/project/yfinance/)
 
-### Day 9: Portfolio Management
-- **Goal:** Track portfolio performance.
-- **Tasks:**
-  - Create a `PortfolioManager` class.
-  - Calculate returns and track profit/loss.
+## **Day 4: Data Preprocessing**
+- **Libraries:** `pandas`, `numpy`, `scikit-learn`
+- **Methods:** `fillna()`, `normalize()`, `train_test_split()`
+- **Class:** `DataPreprocessor`
 
-### Day 10: Model Improvement (Random Forest)
-- **Goal:** Enhance prediction accuracy.
-- **Tasks:**
-  - Implement a random forest regression model.
-  - Retrain with more features (like volume and volatility).
+- **Learning Resource:** [[Pandas Docs](https://pandas.pydata.org/docs/)](https://pandas.pydata.org/docs/)
 
-### Day 11: Signal Generation
-- **Goal:** Use model outputs for trading signals.
-- **Tasks:**
-  - Convert model predictions into buy/sell signals.
-  - Test signal reliability.
+## **Day 5: Training Dataset Preparation**
+- **Prepare features and labels:**
+  - Moving Averages, RSI, Bollinger Bands
+  - Price movements as labels
+- **Function:** `generate_training_data()`
 
-### Day 12: Trade Execution (Live)
-- **Goal:** Enable real trade execution (via API).
-- **Tasks:**
-  - Connect to a paper trading platform.
-  - Automate trade execution based on signals.
+- **Learning Resource:** [[Scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)](https://scikit-learn.org/stable/user_guide.html)
 
-### Day 13: Real-Time Price Monitoring
-- **Goal:** Add live price tracking.
-- **Tasks:**
-  - Poll for live price updates.
-  - Trigger trades if live prices hit predicted levels.
+## **Day 6: LLaMA Model Setup**
+- **Download and load LLaMA model:**
+  - Use `transformers` and `AutoModel`
+- **Class:** `LLamaTrainer`
+  - `load_model()`, `tokenize()`
 
-### Day 14: Testing & Debugging
-- **Goal:** Validate system functionality.
-- **Tasks:**
-  - Write unit tests for each module.
-  - Test API routes with Postman.
+- **Learning Resource:** [[Transformers Docs](https://huggingface.co/docs/transformers)](https://huggingface.co/docs/transformers)
 
-### Day 15: User Guide & Documentation
-- **Goal:** Create a detailed guide.
-- **Tasks:**
-  - Document each module and API endpoint.
-  - Write setup instructions and examples.
+## **Day 7: Fine-Tuning LLaMA on Market Data**
+- **Library:** `transformers`
+- **Methods:** `Trainer`, `TrainingArguments`
+- **Function:** `fine_tune_llama()`
 
-### Day 16: Final Review & Optimization
-- **Goal:** Refine and complete the MVP.
-- **Tasks:**
-  - Optimize model and execution speed.
-  - Test end-to-end functionality.
+- **Learning Resource:** [[Hugging Face Course](https://huggingface.co/course)](https://huggingface.co/course)
 
----
+## **Day 8: Testing Model Predictions**
+- **Split data for testing**
+- **Class:** `PredictionEvaluator`
+  - `evaluate_predictions()`
 
-## Future Enhancements
-- **Deep Learning Models:** Use LSTMs or transformers for complex patterns.
-- **Multiple Stock Support:** Track and trade multiple stocks simultaneously.
-- **Email/SMS Alerts:** Notify users about trade signals or market events.
+## **Day 9: LangChain Integration**
+- **LangChain components:** `LLMChain`, `Memory`
+- **Class:** `TradeAdvisor`
+  - `generate_trade_recommendation()`
 
-What do you think? Let me know if you’d like me to tweak this further! 🚀
+## **Day 10: Real-Time Market Data Fetching**
+- **API:** `Alpaca`, `Binance`, `yfinance`
+- **Class:** `MarketDataFetcher`
+  - `get_realtime_data()`
 
+- **Learning Resource:** [[Alpaca API](https://alpaca.markets/docs/api-references/)](https://alpaca.markets/docs/api-references/)
+
+## **Day 11: Trade Execution Logic**
+- **Library:** `ccxt`
+- **Class:** `TradeExecutor`
+  - `buy()`, `sell()`, `check_balance()`
+
+- **Learning Resource:** [[CCXT Docs](https://docs.ccxt.com/en/latest/)](https://docs.ccxt.com/en/latest/)
+
+## **Day 12: User Authentication & Registration**
+- **Library:** `FastAPI`, `bcrypt`
+- **Class:** `UserManager`
+  - `register_user()`, `login_user()`
+
+## **Day 13: Building the API (FastAPI)**
+- **Endpoints:** `/register`, `/login`, `/predict`, `/trade`
+- **Class:** `TradingAPI`
+  - `run_server()`
+
+## **Day 14: Backtesting with Historical Data**
+- **Library:** `backtrader`
+- **Class:** `Backtester`
+  - `run_backtest()`
+
+- **Learning Resource:** [[Backtrader Docs](https://www.backtrader.com/docu/)](https://www.backtrader.com/docu/)
+
+## **Day 15: Error Handling & Logging**
+- **Library:** `logging`
+- **Methods:** `log_error()`, `log_trade()`
+- **Class:** `Logger`
+
+## **Day 16: MVP Features & Final Testing**
+- **MVP Features:**
+  - Basic trade recommendations
+  - Real-time data fetch and execution
+  - Simple profit/loss dashboard
+  - User login & authentication
+
+- **Deploy with:** `Docker`, `Railway.app`
+- **Method:** `containerize_project()`
+- **Test all functionalities together**
+
+Let me know if you want me to refine anything or add more resources! 🚀
