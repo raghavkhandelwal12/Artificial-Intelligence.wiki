@@ -1,25 +1,56 @@
 **20-Day Comprehensive Plan to Build a Stock Market AI Bot**
 
-## **Day 1-3: Understanding AI Models (Priority on LLaMA, LLMs, and LangChain)**
+## **MVP Features**
+- **AI-Driven Stock Analysis:** Analyze NSE/BSE indices and individual stocks.
+- **Investment Decision Support:** Suggest if it's the right time to invest, based on historical and real-time data.
+- **Personalized Recommendations:** Tailored insights for different investment durations (3 months, 6 months, 1 year, etc.).
+- **Audio & Text Inputs:** Users can interact with the bot via voice or text.
+- **Sentiment Analysis:** Understand market sentiment from news and social media.
+- **Risk Assessment & Forecasting:** Predict future stock movements and assess potential risks.
+- **Visual Insights:** Interactive charts and graphs for better decision-making.
+
+---
+
+## **Day 1-3: Understanding and Setting Up LLaMA Locally (High Priority on Training for Finance Data)**
 
 ### **Key Concepts:**
 - Large Language Models (LLMs)
 - LLaMA (Meta’s Open-Source Model)
+- Fine-tuning and inference optimization
 - LangChain for building AI-powered apps
 
 ### **Tools & Libraries:**
-- LLaMA (via Hugging Face or Meta's repository)
+- **LLaMA 3 (7B)** — Free, open-source, suitable for text-based financial analysis.
+- Hugging Face Transformers
 - LangChain (for building AI-driven pipelines)
-- Transformers (Hugging Face)
-- Sentence Transformers (for embeddings)
+- BitsAndBytes (for model quantization)
+- PyTorch (for training and inference)
 - FastAPI (for API development)
 
 ### **Tasks:**
-1. **Learn the architecture of LLMs:** Transformers, self-attention, and training concepts.
-2. **Understand how LLaMA works:** Tokenization, text generation, fine-tuning.
-3. **Explore LangChain:** How to build a chatbot that can handle complex queries.
-4. **Set up a FastAPI server:** Create endpoints for text and audio input.
-5. **Experiment with free LLMs:** Falcon, GPT-Neo, BLOOM (for initial testing).
+1. **Set up a local environment:**
+   - Install Python, PyTorch, and Hugging Face libraries.
+   - Download the LLaMA 3 model from Hugging Face or Meta’s repository.
+
+2. **Configure GPU/CPU settings:**
+   - Use CUDA if available (or run on CPU with optimized settings).
+   - Apply quantization (using BitsAndBytes) to speed up inference on limited hardware.
+
+3. **Prepare financial datasets:**
+   - Collect historical stock market data, financial reports, and news articles.
+   - Clean and format data for training.
+
+4. **Train LLaMA for financial analysis:**
+   - Fine-tune LLaMA on the financial dataset.
+   - Train the model to understand stock market jargon and interpret patterns.
+
+5. **Build a test pipeline:**
+   - Create a simple FastAPI server to run local queries.
+   - Test the model’s response with real market data questions.
+
+6. **Evaluate and refine:**
+   - Measure model accuracy with test prompts.
+   - Refine training data and retrain for better results.
 
 ---
 
@@ -54,7 +85,7 @@
 
 ---
 
-## **Day 10-12: Building AI-Powered Analysis**
+## **Day 10-12: Building AI-Powered Analysis with Fine-Tuned LLaMA**
 
 ### **Key Concepts:**
 - Sentiment analysis (for news & social media)
@@ -62,16 +93,23 @@
 - Risk assessment
 
 ### **Tools & Libraries:**
-- LLaMA (fine-tuned for finance data)
+- **Fine-tuned LLaMA 3 (7B)** for finance data
 - LangChain (for conversational AI)
 - Scikit-learn (basic ML models)
 - Statsmodels (for statistical analysis)
 
 ### **Tasks:**
-1. **Train the LLaMA model:** Fine-tune on financial news, stock reports.
-2. **Create a chatbot with LangChain:** Handle text & audio inputs.
-3. **Implement sentiment analysis:** Classify news as positive, neutral, negative.
-4. **Build a simple forecast model:** Predict future prices using past trends.
+1. **Refine model responses:**
+   - Test and adjust prompt engineering.
+   - Use LangChain to handle complex user queries.
+
+2. **Implement sentiment analysis:**
+   - Scrape market news and social media.
+   - Use LLaMA to classify sentiments.
+
+3. **Build a simple forecast model:**
+   - Combine historical data with LLaMA-generated insights.
+   - Create time series models for price predictions.
 
 ---
 
@@ -126,5 +164,5 @@ An AI-powered trading assistant that can:
 - **Provide personalized recommendations** for different investment horizons (months/years).
 - **Visualize market insights** to help users understand potential risks & rewards.
 
-With this approach, you’ll build a well-rounded AI trading bot that delivers accurate, insightful, and actionable advice — even if you start with no knowledge of AI or the stock market! 🚀 Let me know if you want me to refine anything further!
+With a fine-tuned LLaMA model running locally, you'll have complete control over your AI’s performance and accuracy. Let me know if you want me to dig even deeper into any section! 🚀
 
