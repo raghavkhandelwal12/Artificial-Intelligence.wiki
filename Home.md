@@ -23,7 +23,6 @@
 - **LLaMA 3 (7B)** — Free, open-source, suitable for text-based financial analysis.
 - Hugging Face Transformers
 - LangChain (for building AI-driven pipelines)
-- BitsAndBytes (for model quantization)
 - PyTorch (for training and inference)
 - FastAPI (for API development)
 
@@ -34,7 +33,6 @@
 
 2. **Configure GPU/CPU settings:**
    - Use CUDA if available (or run on CPU with optimized settings).
-   - Apply quantization (using BitsAndBytes) to speed up inference on limited hardware.
 
 3. **Prepare financial datasets:**
    - Collect historical stock market data, financial reports, and news articles.
@@ -111,6 +109,10 @@
    - Combine historical data with LLaMA-generated insights.
    - Create time series models for price predictions.
 
+4. **User data management:**
+   - Save user interactions and queries in JSON format.
+   - Automatically create a JSON entry for each new user, storing preferences and history.
+
 ---
 
 ## **Day 13-15: Visualization & Insights**
@@ -163,6 +165,6 @@ An AI-powered trading assistant that can:
 - **Interpret financial news & sentiment** to inform decisions.
 - **Provide personalized recommendations** for different investment horizons (months/years).
 - **Visualize market insights** to help users understand potential risks & rewards.
+- **Manage user data** in JSON format for personalization and history tracking.
 
-With a fine-tuned LLaMA model running locally, you'll have complete control over your AI’s performance and accuracy. Let me know if you want me to dig even deeper into any section! 🚀
-
+With a fine-tuned LLaMA model running locally, you’ll have complete control over your AI’s performance and accuracy. Let me know if you want me to dig even deeper into any section! 🚀
